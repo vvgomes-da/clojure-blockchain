@@ -72,6 +72,8 @@
 (def service-map
   {::http/routes routes
    ::http/type   :jetty
+   ::http/host   "0.0.0.0"   ; bind to all interfaces so the port is reachable
+                             ; from outside the container (not just loopback)
    ::http/port   4000
    ::http/join?  true})
 

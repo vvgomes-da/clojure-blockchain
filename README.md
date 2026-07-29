@@ -51,6 +51,8 @@ The server listens on **port 4000**.
 
 ## Running
 
+### Option 1: Local (Leiningen)
+
 Requires Leiningen and a JVM.
 
 ```sh
@@ -58,6 +60,23 @@ lein run
 ```
 
 The server starts on `http://localhost:4000` and blocks; stop it with `Ctrl-C`.
+
+### Option 2: Docker
+
+Multi-stage build (Leiningen uberjar in the build stage, slim JRE at runtime,
+running as a non-root user):
+
+```sh
+# Build the image
+docker build -t clojure-blockchain:v1 .
+
+# Run it, mapping port 4000
+docker run --rm -p 4000:4000 clojure-blockchain:v1
+```
+
+The build produces a self-contained uberjar (app + dependencies + Clojure),
+which the runtime stage runs with `java -jar`.
+
 
 ## Testing with curl
 
