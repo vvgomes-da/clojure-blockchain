@@ -38,7 +38,6 @@
    input yields a 400."
   [{{:keys [sender recipient amount]} :json-params}]
   (let [tx (bc/transaction sender recipient amount)]
-    (println (str ">>>" (vals tx)))
     (if-not (bc/valid-transaction? tx)
       (json-response 400 {:error "invalid transaction"
                           :explanation (s/explain-str ::bc/transaction tx)})
