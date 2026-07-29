@@ -70,7 +70,7 @@
     [idx blockchain']))
 
 (defn valid-proof?
-  "True when SHA-256 of (str last-proof proof) begins with \"0000\""
+  "True when SHA-256 of (str last-proof proof) begins with '0000'"
   [last-proof proof]
   (-> (str last-proof proof)
       hash-string
